@@ -18,6 +18,8 @@ export function createApp() {
       exposedHeaders: ["X-Session-Token", "X-Idempotent-Replay"],
     }),
   );
+  // Allow larger image uploads exclusively on the Vision endpoint (up to 6 MB)
+  app.use("/api/v1/ai/vision", express.json({ limit: "6mb" }));
   app.use(express.json({ limit: "256kb" }));
   app.use(apiRateLimiter);
 

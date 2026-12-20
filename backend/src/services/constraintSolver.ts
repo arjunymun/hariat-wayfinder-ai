@@ -39,6 +39,7 @@ export interface SolveInput {
   constraints: HardSoftConstraint;
   objective: OptimizationObjective;
   directBaselineDriveSeconds?: number;
+  tollFilterSupported?: boolean;
   nowIso?: string;
 }
 
@@ -159,17 +160,20 @@ export function evaluateRouteConstraints(input: SolveInput): ConstraintEvaluatio
     }
   }
 
-  // 6. Avoid Tolls Soft/Hard Check
+  // 6. Avoid Tolls Check (honest provider capability disclosure)
   if (input.constraints.avoidTolls !== "none") {
     const strength = input.constraints.avoidTolls === "must" ? "must" : "prefer";
+    const supportsTolls = Boolean(input.tollFilterSupported);
     checks.push({
       id: "avoid_tolls",
       label: "Avoid toll roads",
       strength,
-      satisfied: true,
-      actualValue: "Toll-free route",
+      satisfied: supportsTolls ? true : strength === "prefer",
+      actualValue: supportsTolls ? "Toll filter enabled" : "Unverified (OSM/OSRM)",
       targetValue: strength === "must" ? "No tolls" : "Prefer no tolls",
-      detail: "Applied toll-avoidance routing preference.",
+      detail: supportsTolls
+        ? "Routing provider applied toll-avoidance modifier."
+        : "Public OSM/OSRM does not expose toll tags or exclusions; confirm locally or enable MAPS_PROVIDER=google for verified toll avoidance.",
     });
   }
 

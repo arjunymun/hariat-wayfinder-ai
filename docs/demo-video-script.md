@@ -8,7 +8,7 @@
 - State your name and introduce **Hariat Wayfinder**, an Agentic, Multimodal, Predictive Real-Time Navigation Platform built with **Node.js, Express.js, TypeScript, PostgreSQL, and React + MapLibre GL**.
 
 ### 2. Summary — Deliverable #2 (0:45 – 2:30)
-- **What was implemented:** Baseline navigation + Capability A (mandatory agentic orchestrator) + Capability B (deterministic constraint solver & multi-objective optimizer) + Capability D (privacy-aware preference memory) + Capability I (15-case automated eval suite & CI) + Capability J (prompt-injection & tool-security controls) + honest prototypes for E (Predictive ETA range), F (simulated disruptions), and C (Web Speech voice with barge-in).
+- **What was implemented:** Baseline navigation + all 10 advanced AI capabilities (A–J): hybrid orchestrator, deterministic constraint solver, Web Speech voice with barge-in, privacy-aware memory, prototype Predictive ETA range, simulated disruptions, live Gemini Vision scene scanner, RAG local knowledge with 180-day freshness abstention, 18-case automated eval suite & CI, and prompt-injection/XSS/allow-list security controls.
 - **Acceptance scenarios satisfied:** Walk quickly through the README table showing all 7 acceptance scenarios are demonstrable.
 - **Transparency & tooling:** Clearly state what you personally designed/verified (architecture, DB schema, deterministic solver math, security boundaries, eval suite, live verification), which components are simulated/prototype (traffic profile, disruptions, deterministic mode when no LLM key is set), and which AI coding tools were used.
 
@@ -37,4 +37,4 @@
 ### 4. Reflection (10:30 – 12:00)
 - **What was enjoyable:** Separating probabilistic intent extraction from deterministic constraint math and making trust boundaries visible directly in the UI.
 - **What was challenging:** Handling sparse accessibility metadata in OSM honestly, designing clean failover between public geocoders, and keeping AI responses bounded inside 10s with zero data loss on fallback.
-- **What was learned / next steps:** Architectural containment (allow-lists, server-side `userId` binding, human confirmation) beats regex filtering alone; next steps are adding live Google traffic, Gemini Vision parking-sign analysis, and Redis/Postgres-backed proposal storage for horizontal scaling.
+- **What was learned / next steps:** Architectural containment (allow-lists, server-side `userId` binding, safe DOM rendering, human confirmation) beats regex filtering alone; next steps are adding live Google traffic/toll filters, a live-LLM nightly regression suite in CI, and Redis/Postgres-backed proposal storage & rate limiting for multi-replica scaling.

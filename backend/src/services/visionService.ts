@@ -4,6 +4,7 @@ import type {
   VisionAnalysisResult,
 } from "@hariat/shared";
 import { getConfig } from "../config/env.js";
+import { HttpError } from "../middleware/errorHandler.js";
 import { inspectAndSanitizeUntrustedText } from "../security/promptGuard.js";
 
 const UNCERTAINTY_NOTICE =
@@ -59,6 +60,9 @@ export async function analyzeSceneImage(
   }
 
   const base64Data = req.imageBase64.replace(/^data:image\/[a-z+]+;base64,/i, "").trim();
+  if (!/^[A-Za-z0-9+/=\r\n]+$/.test(base64Data) || base64Data.length < 32) {
+    throw new HttpError(400, "invalid_image_data", "Image payload is not valid base64-encoded image data.");
+  }
   const model = cfg.GEMINI_MODEL;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.GEMINI_API_KEY)}`;
 
@@ -107,7 +111,10 @@ export async function analyzeSceneImage(
     });
 
     if (!res.ok) {
-      throw new Error(`Gemini Vision HTTP ${res.status}`);
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+        throw new HttpError(400, "invalid_image_payload", `Vision provider rejected the image (HTTP ${res.status}). Upload a valid PNG, JPEG, or WebP file.`);
+      }
+      throw new HttpError(502, "vision_provider_error", `Vision provider is temporarily unavailable (HTTP ${res.status}).`);
     }
 
     const data = (await res.json()) as {

@@ -27,6 +27,24 @@ export function errorHandler(
     return;
   }
 
+  if (err && typeof err === "object") {
+    const e = err as { type?: string; status?: number; statusCode?: number };
+    if (e.type === "entity.too.large" || e.status === 413 || e.statusCode === 413) {
+      res.status(413).json({
+        error: "payload_too_large",
+        message: "Request payload exceeds the allowed size limit (6 MB for images, 256 KB for JSON).",
+      });
+      return;
+    }
+    if (e.type === "entity.parse.failed" || (err instanceof SyntaxError && e.status === 400)) {
+      res.status(400).json({
+        error: "invalid_json",
+        message: "Malformed JSON request body.",
+      });
+      return;
+    }
+  }
+
   if (err instanceof HttpError) {
     res.status(err.status).json({
       error: err.code,

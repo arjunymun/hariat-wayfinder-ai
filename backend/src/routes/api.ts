@@ -527,7 +527,7 @@ apiRouter.delete("/history", async (req, res, next) => {
 // Evaluation Runs & Observability (Capability I)
 // ---------------------------------------------------------------------------
 
-apiRouter.get("/evals/runs", async (_req, res, next) => {
+apiRouter.get("/evals/runs", async (req, res, next) => {
   try {
     const db = await getDb();
     const runs = await db.query(
@@ -541,11 +541,14 @@ apiRouter.get("/evals/runs", async (_req, res, next) => {
        ORDER BY created_at DESC
        LIMIT 10`,
     );
+    // Scope runtime security events strictly to the caller's own session (plus non-PII eval run events)
     const events = await db.query(
       `SELECT id, event_type AS "eventType", severity, payload_redacted_json AS "payload", created_at AS "createdAt"
        FROM evaluation_events
+       WHERE session_id = $1 OR run_id IS NOT NULL
        ORDER BY created_at DESC
        LIMIT 25`,
+      [req.auth!.sessionId],
     );
     res.json({ runs: runs.rows, recentSecurityEvents: events.rows });
   } catch (err) {
@@ -553,7 +556,7 @@ apiRouter.get("/evals/runs", async (_req, res, next) => {
   }
 });
 
-apiRouter.post("/evals/run", async (_req, res, next) => {
+apiRouter.post("/evals/run", aiRateLimiter, async (_req, res, next) => {
   try {
     const __dirname = path.dirname(fileURLToPath(import.meta.url));
     const casesPath = path.resolve(__dirname, "../../../evals/cases.json");

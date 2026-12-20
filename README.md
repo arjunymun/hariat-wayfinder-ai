@@ -2,7 +2,7 @@
 
 > Built for the **Hariat Technologies Inc. — Associate AI Engineer Advanced Technical Assessment**.
 
-**Hariat Wayfinder** converts natural-language multi-stop travel requests (text or voice) into verified, constraint-checked, multi-objective routes using a server-side agentic orchestrator, deterministic planning services (zero LLM math), pluggable Maps/LLM adapters, privacy-aware memory, prompt-injection defenses, live GPS off-route recalculation, and an automated 15-case evaluation & security regression suite persisted to PostgreSQL.
+**Hariat Wayfinder** converts natural-language multi-stop travel requests (text or voice) into verified, constraint-checked, multi-objective routes using a server-side hybrid agentic orchestrator, deterministic planning services (zero LLM math), pluggable Maps/LLM adapters, privacy-aware memory, prompt-injection defenses, live GPS off-route recalculation, and an automated 18-case evaluation & security regression suite persisted to PostgreSQL.
 
 ---
 
@@ -82,7 +82,7 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
-### 6. Run Tests & 15-Case AI Evaluation Suite
+### 6. Run Tests & 18-Case AI Evaluation Suite
 ```bash
 npm run build
 npm run test:unit

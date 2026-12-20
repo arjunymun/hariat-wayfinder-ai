@@ -140,12 +140,13 @@ export default function App() {
   const [evalRunning, setEvalRunning] = useState(false);
 
   const playTimerRef = useRef<number | null>(null);
+  const runPlanRef = useRef<(rawText: string) => Promise<void>>(async () => {});
 
-  // Voice Agent hook (Web Speech STT/TTS + Barge-In)
+  // Voice Agent hook (Web Speech STT/TTS + Barge-In) — uses ref to avoid stale origin/activeTrip closures
   const voice = useVoiceAgent(
     useCallback((transcript: string) => {
       setQuery(transcript);
-      void runPlan(transcript);
+      void runPlanRef.current(transcript);
     }, []),
   );
 
@@ -274,6 +275,10 @@ export default function App() {
     },
     [origin, originLabel, activeTrip, voice],
   );
+
+  useEffect(() => {
+    runPlanRef.current = (rawText: string) => runPlan(rawText);
+  }, [runPlan]);
 
   const handleConfirmProposal = async (proposal: TripProposal) => {
     setConfirming(true);

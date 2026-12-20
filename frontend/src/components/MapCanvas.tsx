@@ -225,14 +225,27 @@ export function MapCanvas({
           el.style.color = isOrigin ? "#38BDF8" : "#0F172A";
           el.textContent = isOrigin ? "S" : isDest ? "D" : String(stop.order);
 
-          const popup = new maplibregl.Popup({ offset: 18 }).setHTML(
-            `<div style="color:#0f172a;font-family:sans-serif;font-size:12px;max-width:210px">
-              <strong>${stop.place.name}</strong><br/>
-              <span style="color:#475569">${stop.place.address}</span><br/>
-              <span style="color:#0284c7;font-size:11px">Source: ${stop.place.sourceProvider}</span>
-              ${stop.dwellMinutes > 0 ? `<br/><span style="font-size:11px">Planned stop: ${stop.dwellMinutes} min</span>` : ""}
-            </div>`,
-          );
+          // Build popup using safe DOM nodes (prevents DOM XSS from external geocoder text)
+          const popupEl = document.createElement("div");
+          popupEl.style.cssText =
+            "color:#0f172a;font-family:sans-serif;font-size:12px;max-width:210px";
+          const titleEl = document.createElement("strong");
+          titleEl.textContent = stop.place.name;
+          const addrEl = document.createElement("div");
+          addrEl.style.color = "#475569";
+          addrEl.textContent = stop.place.address;
+          const srcEl = document.createElement("div");
+          srcEl.style.cssText = "color:#0284c7;font-size:11px";
+          srcEl.textContent = `Source: ${stop.place.sourceProvider}`;
+          popupEl.append(titleEl, addrEl, srcEl);
+          if (stop.dwellMinutes > 0) {
+            const dwellEl = document.createElement("div");
+            dwellEl.style.fontSize = "11px";
+            dwellEl.textContent = `Planned stop: ${stop.dwellMinutes} min`;
+            popupEl.appendChild(dwellEl);
+          }
+
+          const popup = new maplibregl.Popup({ offset: 18 }).setDOMContent(popupEl);
 
           const marker = new maplibregl.Marker({ element: el })
             .setLngLat([stop.place.coords.lng, stop.place.coords.lat])
