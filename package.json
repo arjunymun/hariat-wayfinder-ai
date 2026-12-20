@@ -1,0 +1,26 @@
+{
+  "name": "hariat-wayfinder",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Agentic, Multimodal, Predictive Real-Time Navigation Platform — Hariat Technologies Assessment",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend",
+    "evals"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@hariat/shared && npm run build --workspace=@hariat/backend && npm run build --workspace=@hariat/frontend && npm run build --workspace=@hariat/evals",
+    "build:shared": "npm run build --workspace=@hariat/shared",
+    "dev:backend": "npm run dev --workspace=@hariat/backend",
+    "dev:frontend": "npm run dev --workspace=@hariat/frontend",
+    "db:migrate": "npm run db:migrate --workspace=@hariat/backend",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "npm run test:unit --workspace=@hariat/backend",
+    "test:integration": "npm run test:integration --workspace=@hariat/backend",
+    "eval": "npm run eval --workspace=@hariat/evals"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

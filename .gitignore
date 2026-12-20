@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local embedded database state
+.pglite/
+pgdata/
+
+# Logs & Coverage
+*.log
+npm-debug.log*
+coverage/
+.vitest/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Confidential assessment document (NEVER commit to public repo)
+Hariat Associate AI Engineer Advanced Assessment.pdf
+*.confidential.pdf
