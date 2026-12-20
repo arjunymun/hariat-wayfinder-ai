@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lk-avalon-access",
+    "keywords": ["avalon", "mall", "kenmount", "accessible", "parking", "entrance"],
+    "title": "Avalon Mall — Accessible Entrance & Winter Lot Notes",
+    "source": "Curated Local Guide (St. John's Accessibility Notes)",
+    "verifiedAt": "2026-11-15T00:00:00Z",
+    "passage": "North entrance near Lawtons Drugs offers heated curb-cut drop-off and wide designated accessible parking stalls. Expect heavier lot congestion near the Kenmount Road east ramp on weekends; use the Polina Road approach during peak snowfall."
+  },
+  {
+    "id": "lk-mun-ev",
+    "keywords": ["memorial", "university", "mun", "ev", "charging", "charger", "elizabeth"],
+    "title": "Memorial University — EV Charging & Campus Access",
+    "source": "Curated Local Guide (NL Charging Notes)",
+    "verifiedAt": "2026-11-10T00:00:00Z",
+    "passage": "Level 3 CCS/J1772 stalls sit off Elizabeth Avenue near Lot 15 with step-free walkway clearance. Bring a mobile payment app backup in case the physical tap terminal is iced over in winter."
+  },
+  {
+    "id": "lk-kenmount-fuel-pharmacy",
+    "keywords": ["kenmount", "fuel", "gas", "irving", "shell", "pharmacy", "shoppers", "coffee", "tim"],
+    "title": "Kenmount Road Corridor — Fuel, Coffee & Pharmacy Tips",
+    "source": "Curated Local Guide (Corridor Field Notes)",
+    "verifiedAt": "2026-11-18T00:00:00Z",
+    "passage": "Kenmount Road stations generally have wide drive-through lanes and level forecourts. Turning left out of west-bound plazas onto Kenmount Road can add 3–5 minutes at rush hour; favor right-in/right-out exits toward Avalon Mall."
+  },
+  {
+    "id": "lk-village-access",
+    "keywords": ["village", "topsail", "shopping", "mall"],
+    "title": "Village Shopping Centre — Ground-Level Access Note",
+    "source": "Curated Local Guide (St. John's Accessibility Notes)",
+    "verifiedAt": "2026-11-12T00:00:00Z",
+    "passage": "Topsail Road south entrance has automatic double doors and close-in accessible parking spaces with minimal grade slope."
+  },
+  {
+    "id": "lk-signal-hill-stale",
+    "keywords": ["signal", "hill", "cape", "spear", "downtown", "water"],
+    "title": "Signal Hill Seasonal Gate Hours (Outdated Record)",
+    "source": "Legacy Community Note (2024)",
+    "verifiedAt": "2024-01-10T00:00:00Z",
+    "passage": "Signal Hill upper lot gate historically closed during severe winter wind warnings. Note: this record is older than 180 days and must NOT be cited as current guidance."
+  }
+]
